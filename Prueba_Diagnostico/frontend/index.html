@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Prueba Diagnóstico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <div class="login-container">
+    <h1>Prueba Diagnóstico</h1>
+    <form id="userForm">
+      <label for="nombre">Nombre:</label>
+      <input id="nombre" placeholder="Ingresa tu nombre" required>
+
+      <label for="fecha">Fecha de nacimiento:</label>
+      <input id="fecha" type="date" required>
+
+      <label for="edad">Edad:</label>
+      <input id="edad" type="number" min="1" placeholder="Tu edad" required>
+
+      <button type="submit">Comenzar</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('userForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      localStorage.setItem('nombre', document.getElementById('nombre').value);
+      localStorage.setItem('edad', document.getElementById('edad').value);
+      window.location.href = 'pokemon.html';
+    });
+  </script>
+</body>
+</html>
